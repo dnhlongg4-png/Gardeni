@@ -57,15 +57,11 @@ export function GuideStep({
         <GardeniLogo
           variant="stacked"
           color="#264636"
-          className="h-[154px] w-[200px] lg:h-[226px] lg:w-[294px]"
+          className="h-[164px] w-[212px] lg:h-[236px] lg:w-[306px]"
           ariaLabel="Gardeni"
         />
 
-        <p className="mt-1.5 font-display italic text-[20px] leading-snug tracking-[0.015em] text-[#4A3728] lg:mt-2.5 lg:text-[26px]">
-          Ươm hương, ủ vị
-        </p>
-
-        <p className="mt-2 text-[11.5px] font-medium tracking-[0.01em] text-[#7C7369] lg:text-xs">
+        <p className="mt-2.5 text-[11.5px] font-medium tracking-[0.01em] text-[#7C7369] lg:text-xs">
           {layout.name}
           <span aria-hidden="true" className="mx-1.5 text-[#C6B8A6]">
             ·
