@@ -1,0 +1,6 @@
+{
+  "name": "Gardeni Photobooth",
+  "description": "Quy trình UI/UX Photobooth Kiosk cao cấp theo bộ nhận diện thương hiệu Gardeni — sự giao thoa giữa trà thủ công và khoảnh khắc sáng tạo.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

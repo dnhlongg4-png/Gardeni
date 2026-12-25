@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "UVN Nhan";
+  src: url("/assets/gardeni/fonts/UVNNhan_R.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UVN Nhan";
+  src: url("/assets/gardeni/fonts/UVNNhan_B.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UVN Nhan";
+  src: url("/assets/gardeni/fonts/UVNNhan_I.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gilroy";
+  src: url("/assets/gardeni/fonts/SVN-Gilroy-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gilroy";
+  src: url("/assets/gardeni/fonts/SVN-Gilroy-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gilroy";
+  src: url("/assets/gardeni/fonts/SVN-Gilroy-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gilroy";
+  src: url("/assets/gardeni/fonts/SVN-Gilroy-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --gardeni-cream: #FAF6EE;
+  --gardeni-surface: #FFFFFF;
+  --gardeni-tint: #F1EAE0;
+  --gardeni-forest: #264636;
+  --gardeni-sage: #779276;
+  --gardeni-earth: #785B43;
+  --gardeni-muted: #7C7369;
+  --gardeni-terracotta: #B2604E;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF6EE;
+    color: #264636;
+    font-family: "SVN Gilroy", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: "UVN Nhan", Georgia, serif;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: "UVN Nhan", Georgia, serif;
+}
+
+.font-sans-brand {
+  font-family: "SVN Gilroy", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tactile Spring Physics for Coupled Elements */
+.tap-spring {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    opacity 180ms ease;
+}
+
+.tap-spring:active {
+  transform: scale(0.96);
+}
+
+/* Smooth Morphing Spring for Anchored Stages & Sliding Pills */
+.morph-spring {
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms ease,
+    color 240ms ease,
+    box-shadow 320ms ease,
+    opacity 240ms ease;
+}
+
+.pb-safe {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+/* Precision Tactile Hairline Slider */
+input[type="range"].gardeni-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].gardeni-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid #264636;
+  box-shadow: 0 2px 10px rgba(38, 70, 54, 0.2);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease;
+}
+
+input[type="range"].gardeni-slider::-webkit-slider-thumb:active {
+  transform: scale(1.22);
+  border-color: #B2604E;
+}
+
+input[type="range"].gardeni-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid #264636;
+  box-shadow: 0 2px 10px rgba(38, 70, 54, 0.2);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease;
+}
+
+/* GPU-Composited Kinetic Animations (No forwards transform trap on containers!) */
+@keyframes stepFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes digitPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shutterFlash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stripDispense {
+  0% {
+    transform: translate3d(0, -106%, 0);
+  }
+  18% {
+    transform: translate3d(0, -82%, 0);
+  }
+  24% {
+    transform: translate3d(0, -79%, 0);
+  }
+  54% {
+    transform: translate3d(0, -43%, 0);
+  }
+  60% {
+    transform: translate3d(0, -40%, 0);
+  }
+  88% {
+    transform: translate3d(0, -5%, 0);
+  }
+  95% {
+    transform: translate3d(0, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes countdownPop {
+  0% {
+    transform: scale(1.16);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shotLandPop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes inputShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25%, 75% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-step-in {
+  animation: stepFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-digit-pop {
+  animation: digitPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-shutter-flash {
+  animation: shutterFlash 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-strip-dispense {
+  animation: stripDispense 2100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.animate-countdown-pop {
+  animation: countdownPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-shot-pop {
+  animation: shotLandPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-input-shake {
+  animation: inputShake 320ms ease-in-out;
+}
+
+@keyframes aromaDriftA {
+  0%, 100% {
+    transform: translate3d(-6%, 4%, 0) scale(1);
+    opacity: 0.72;
+  }
+  33% {
+    transform: translate3d(8%, -7%, 0) scale(1.12);
+    opacity: 0.95;
+  }
+  66% {
+    transform: translate3d(2%, 6%, 0) scale(0.94);
+    opacity: 0.78;
+  }
+}
+
+@keyframes aromaDriftB {
+  0%, 100% {
+    transform: translate3d(6%, -4%, 0) scale(1.04);
+    opacity: 0.65;
+  }
+  40% {
+    transform: translate3d(-9%, 8%, 0) scale(0.92);
+    opacity: 0.88;
+  }
+  75% {
+    transform: translate3d(-2%, -6%, 0) scale(1.1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aromaDriftC {
+  0%, 100% {
+    transform: translate3d(0%, 5%, 0) scale(0.96);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(7%, -8%, 0) scale(1.14);
+    opacity: 0.86;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-aroma-a {
+  animation: aromaDriftA 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aroma-b {
+  animation: aromaDriftB 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aroma-c {
+  animation: aromaDriftC 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in,
+  .animate-sheet-up,
+  .animate-digit-pop,
+  .animate-shutter-flash,
+  .animate-strip-dispense,
+  .animate-countdown-pop,
+  .animate-shot-pop,
+  .animate-input-shake,
+  .animate-pulse-ring,
+  .animate-aroma-a,
+  .animate-aroma-b,
+  .animate-aroma-c {
+    animation: none;
+  }
+  .tap-spring:active {
+    transform: none;
+  }
+}
